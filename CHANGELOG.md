@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.6] - Unreleased
+
+### Changed
+
+- Update module v0.3.6
+- Update SkiaSharp dependency to v4.158.0
+- Update the C# library to target .NET 10.0 and .NET Framework 4.8
+- Improve chart validation and error messages
+
+### Fixed
+
+- Prevent custom color palettes from mutating caller-provided arrays
+- Add filename, path, chart dimension, data, label, and finite-number validation
+
 ## [0.3.5] - 2026-11-11
 
 ### Added
