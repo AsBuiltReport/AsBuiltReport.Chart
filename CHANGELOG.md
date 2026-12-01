@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update module v0.3.6
-- Update SkiaSharp dependency to v4.156.1
+- Update SkiaSharp dependency to v4.158.0
 
 ## [0.3.5] - 2026-11-11
 

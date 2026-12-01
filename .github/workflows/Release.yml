@@ -13,6 +13,8 @@ jobs:
               uses: actions/setup-dotnet@v6
               with:
                   dotnet-version: "10.0.x"
+
+            # Build and copy the library for all core platforms
             - name: Restore dependencies
               run: dotnet restore ./Sources/AsBuiltReportChart.csproj -p:TargetFramework=net10.0
             - name: Build the library for MacOS X64
@@ -37,9 +39,8 @@ jobs:
             - name: Copy the library for Windows
               run: copy ./Sources/bin/Release/net10.0/win-x64/publish/*.*
                   ./AsBuiltReport.Chart/Src/Assemblies/Core/windows-x64
-            - name: Run tests
-              run: dotnet test --no-build --verbosity normal ./Sources/AsBuiltReportChart.csproj
 
+            # Build and copy the library for .NET Framework 4.8
             - name: Restore dependencies Net 48 Framework
               run: dotnet restore ./Sources/AsBuiltReportChart.csproj -p:TargetFramework=net48
             - name: Build the library for Windows PowerShell
@@ -47,7 +48,8 @@ jobs:
             - name: Copy the library for Windows PowerShell
               run: copy ./Sources/bin/Release/net48/win-x64/publish/*.*
                   ./AsBuiltReport.Chart/Src/Assemblies/Desktop/windows-x64
-            - name: Run tests Net 48 Framework
+
+            - name: Run tests
               run: dotnet test --no-build --verbosity normal ./Sources/AsBuiltReportChart.csproj
 
             - name: Set PSRepository to Trusted for PowerShell Gallery
