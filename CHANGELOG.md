@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update module v0.3.6
-- Update SkiaSharp dependency to v4.158.0
+- Update SkiaSharp dependency to v4.159.0
+- Update HarfBuzzSharp .NET dependency to v15.0.0.100
 - Update the C# library to target .NET 10.0 and .NET Framework 4.8
 - Improve chart validation and error messages
 

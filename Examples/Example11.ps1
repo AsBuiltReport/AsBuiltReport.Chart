@@ -1,4 +1,4 @@
-<#
+﻿<#
     .SYNOPSIS
     Example 11 - Single Stacked Bar Chart with Advanced Options
 
