@@ -5,20 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.6] - Unreleased
+## [0.3.6] - 2026-12-15
 
 ### Changed
 
-- Update module v0.3.6
-- Update SkiaSharp dependency to v4.159.0
-- Update HarfBuzzSharp .NET dependency to v15.0.0.100
-- Update the C# library to target .NET 10.0 and .NET Framework 4.8
-- Improve chart validation and error messages
+- Bump the module version to v0.3.6
+- Upgrade SkiaSharp to v4.159.0
+- Upgrade HarfBuzzSharp .NET to v15.0.0.100
+- Retarget the C# library to .NET 10.0 and .NET Framework 4.8
+- Harden chart input validation and provide more actionable error messages
 
 ### Fixed
 
-- Prevent custom color palettes from mutating caller-provided arrays
-- Add filename, path, chart dimension, data, label, and finite-number validation
+- Prevent custom color palettes from mutating caller-provided arrays by copying palette data before use
+- Validate filenames, paths, chart dimensions, datasets, labels, and finite numeric values before chart generation
 
 ## [0.3.5] - 2026-11-11
 
