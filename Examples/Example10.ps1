@@ -1,4 +1,4 @@
-<#
+﻿<#
     .SYNOPSIS
     Example 10 - Basic Single Stacked Bar Chart
 
