@@ -54,6 +54,9 @@ namespace AsBuiltReportChart
             }
 
             var heatmap = myPlot.Add.Heatmap(matrix);
+            heatmap.Colormap = new ScottPlot.Colormaps.Custom(
+                ScottPlot.Color.FromHex(ChartStyle.Sequential),
+                true);
 
             if (EnableLegend)
             {
@@ -65,19 +68,19 @@ namespace AsBuiltReportChart
             myPlot.Axes.Left.Label.Text = LabelYAxis;
             myPlot.Axes.Bottom.Label.Text = LabelXAxis;
             myPlot.Axes.Left.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Left.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.Label.FontName = FontName;
             myPlot.Axes.Left.Label.Bold = LabelBold;
             myPlot.Axes.Bottom.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.Label.FontName = FontName;
             myPlot.Axes.Bottom.Label.Bold = LabelBold;
 
             myPlot.Axes.Left.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.TickLabelStyle.FontName = FontName;
             myPlot.Axes.Bottom.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.TickLabelStyle.FontName = FontName;
 
             if (rowLabels != null && rowLabels.Length > 0)
@@ -100,7 +103,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.Title(Title);
                 myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                 myPlot.Axes.Title.Label.Bold = TitleFontBold;
                 myPlot.Axes.Title.Label.FontName = FontName;
             }
@@ -121,7 +124,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.FigureBorder = new LineStyle()
                 {
-                    Color = GetDrawingColor(ChartBorderColor),
+                    Color = GetChartBorderColor(),
                     Width = ChartBorderSize,
                     Pattern = ChartBorderStyleMap[ChartBorderStyle],
                 };

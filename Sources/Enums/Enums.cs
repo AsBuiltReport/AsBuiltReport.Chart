@@ -28,6 +28,10 @@ namespace AsBuiltReportChart.Enums
     }
     public enum ColorPalettes
     {
+        AsBuiltReport,
+        AsBuiltReportStatus,
+        AsBuiltReportCapacity,
+        AsBuiltReportSequential,
         Amber,
         Category10,
         Category20,

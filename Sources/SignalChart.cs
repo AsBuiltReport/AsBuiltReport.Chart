@@ -125,22 +125,22 @@ namespace AsBuiltReportChart
             // Set X and Y axis label settings
             myPlot.Axes.Bottom.Label.Text = LabelXAxis;
             myPlot.Axes.Bottom.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.Label.FontName = FontName;
             myPlot.Axes.Bottom.Label.Bold = LabelBold;
 
             myPlot.Axes.Bottom.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.TickLabelStyle.FontName = FontName;
 
             myPlot.Axes.Left.Label.Text = LabelYAxis;
             myPlot.Axes.Left.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Left.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.Label.FontName = FontName;
             myPlot.Axes.Left.Label.Bold = LabelBold;
 
             myPlot.Axes.Left.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.TickLabelStyle.FontName = FontName;
 
             // Hide unnecessary plot components
@@ -155,10 +155,10 @@ namespace AsBuiltReportChart
                 // Legend Font Properties
                 myPlot.Legend.FontName = FontName;
                 myPlot.Legend.FontSize = LegendFontSize;
-                myPlot.Legend.FontColor = GetDrawingColor(LegendFontColor);
+                myPlot.Legend.FontColor = GetLegendFontColor();
 
                 // Legend box Style Properties
-                myPlot.Legend.OutlineColor = GetDrawingColor(LegendBorderColor);
+                myPlot.Legend.OutlineColor = GetLegendBorderColor();
                 myPlot.Legend.OutlineWidth = LegendBorderSize;
                 myPlot.Legend.OutlinePattern = LegendBorderStyleMap[LegendBorderStyle];
                 myPlot.Legend.Orientation = LegendOrientationMap[LegendOrientation];
@@ -169,7 +169,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.FigureBorder = new LineStyle()
                 {
-                    Color = GetDrawingColor(ChartBorderColor),
+                    Color = GetChartBorderColor(),
                     Width = ChartBorderSize,
                     Pattern = ChartBorderStyleMap[ChartBorderStyle],
                 };
@@ -180,7 +180,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.Title(Title);
                 myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                 myPlot.Axes.Title.Label.Bold = TitleFontBold;
                 myPlot.Axes.Title.Label.FontName = FontName;
             }

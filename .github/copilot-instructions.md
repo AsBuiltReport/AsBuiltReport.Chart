@@ -6,7 +6,7 @@ This is a hybrid C# and PowerShell chart module. C# implements chart rendering a
 
 - `Sources/` is the .NET library. `Chart.cs` owns shared static chart settings and reset behavior; chart classes implement rendering; `Sources/PowerShell/` contains one `PSCmdlet` class per exported chart; and `Sources/Enums/` contains shared enum types.
 - `Sources/AsBuiltReportChart.csproj` targets `net10.0` for PowerShell 7/Core and `net48` for Windows PowerShell 5.1. ScottPlot, SkiaSharp, and platform-native assets are packaged per target.
-- `AsBuiltReport.Chart/` is the PowerShell module. Its manifest exports `New-PieChart`, `New-DonutChart`, `New-BarChart`, `New-StackedBarChart`, `New-SingleStackedBarChart`, `New-SignalChart`, `New-RadarChart`, and `New-HeatMapChart`.
+- `AsBuiltReport.Chart/` is the PowerShell module. Its manifest exports the `New-*Chart` cmdlets plus `Set-ChartStyle`, `Get-ChartStyle`, and `Reset-ChartStyle`.
 - `AsBuiltReport.Chart/Src/Assemblies/` contains the published runtime-specific DLLs loaded by the module: Core assemblies for PowerShell 7 on Linux, Windows, and macOS (x64/arm64), and a Desktop Windows x64 assembly for Windows PowerShell 5.1.
 - `Tests/AsBuiltReport.Chart.Functions.Tests.ps1` contains Pester tests for module exports, parameter validation, generated files, chart options, state isolation, and platform-independent behavior.
 
@@ -80,6 +80,7 @@ Chart configuration is stored in static properties. Every `ProcessRecord()` impl
 - `New-*Chart` cmdlets return the saved `System.IO.FileSystemInfo`, not a string path. Use `$TestDrive` for `-OutputFolderPath` in tests.
 - The `ValidatePath` attribute rejects nonexistent output directories.
 - `StackedBarChart -Values` is a jagged array with one inner `double[]` per label. For one bar, use the unary comma operator: `@(,[double[]]@(1, 2))`.
+- Chart styles persist across chart calls until `Reset-ChartStyle` is called. The built-in `AsBuiltReport`, `AsBuiltReportStatus`, `AsBuiltReportCapacity`, and `AsBuiltReportSequential` palettes can be overridden with `Set-ChartStyle`; heat maps use the sequential palette and signal charts use the non-pale line ordering.
 
 ### Contribution workflow
 

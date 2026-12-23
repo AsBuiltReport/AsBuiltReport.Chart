@@ -70,7 +70,7 @@ namespace AsBuiltReportChart
 
             // Customize bar segment label style
             bar.ValueLabelStyle.FontName = FontName;
-            bar.ValueLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            bar.ValueLabelStyle.ForeColor = GetLabelFontColor();
             bar.ValueLabelStyle.Bold = LabelBold;
             bar.ValueLabelStyle.FontSize = LabelFontSize;
 
@@ -88,12 +88,12 @@ namespace AsBuiltReportChart
                 myPlot.Axes.Bottom.Label.Text = "";
             }
             myPlot.Axes.Bottom.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.Label.FontName = FontName;
             myPlot.Axes.Bottom.Label.Bold = LabelBold;
 
             myPlot.Axes.Bottom.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Bottom.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Bottom.TickLabelStyle.FontName = FontName;
 
             // Set Y-axis label settings — swap axis text based on orientation
@@ -110,12 +110,12 @@ namespace AsBuiltReportChart
                 myPlot.Axes.Left.Label.Text = "";
             }
             myPlot.Axes.Left.Label.FontSize = LabelFontSize;
-            myPlot.Axes.Left.Label.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.Label.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.Label.FontName = FontName;
             myPlot.Axes.Left.Label.Bold = LabelBold;
 
             myPlot.Axes.Left.TickLabelStyle.FontSize = LabelFontSize;
-            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+            myPlot.Axes.Left.TickLabelStyle.ForeColor = GetLabelFontColor();
             myPlot.Axes.Left.TickLabelStyle.FontName = FontName;
 
             // Category tick (single bar label) and value tick generators depend on orientation
@@ -157,9 +157,9 @@ namespace AsBuiltReportChart
 
                 myPlot.Legend.FontName = FontName;
                 myPlot.Legend.FontSize = LegendFontSize;
-                myPlot.Legend.FontColor = GetDrawingColor(LegendFontColor);
+                myPlot.Legend.FontColor = GetLegendFontColor();
 
-                myPlot.Legend.OutlineColor = GetDrawingColor(LegendBorderColor);
+                myPlot.Legend.OutlineColor = GetLegendBorderColor();
                 myPlot.Legend.OutlineWidth = LegendBorderSize;
                 myPlot.Legend.OutlinePattern = LegendBorderStyleMap[LegendBorderStyle];
 
@@ -176,7 +176,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.FigureBorder = new LineStyle()
                 {
-                    Color = GetDrawingColor(ChartBorderColor),
+                    Color = GetChartBorderColor(),
                     Width = ChartBorderSize,
                     Pattern = ChartBorderStyleMap[ChartBorderStyle],
                 };
@@ -187,7 +187,7 @@ namespace AsBuiltReportChart
             {
                 myPlot.Title(Title);
                 myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                 myPlot.Axes.Title.Label.Bold = TitleFontBold;
                 myPlot.Axes.Title.Label.FontName = FontName;
             }

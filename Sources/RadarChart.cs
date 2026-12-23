@@ -54,10 +54,10 @@ namespace AsBuiltReportChart
                     // Legend Font Properties
                     myPlot.Legend.FontName = FontName;
                     myPlot.Legend.FontSize = LegendFontSize;
-                    myPlot.Legend.FontColor = GetDrawingColor(LegendFontColor);
+                    myPlot.Legend.FontColor = GetLegendFontColor();
 
                     // Legend box Style Properties
-                    myPlot.Legend.OutlineColor = GetDrawingColor(LegendBorderColor);
+                    myPlot.Legend.OutlineColor = GetLegendBorderColor();
                     myPlot.Legend.OutlineWidth = LegendBorderSize;
 
                     myPlot.Legend.OutlinePattern = LegendBorderStyleMap[LegendBorderStyle];
@@ -71,7 +71,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.FigureBorder = new LineStyle()
                     {
-                        Color = GetDrawingColor(ChartBorderColor),
+                        Color = GetChartBorderColor(),
                         Width = ChartBorderSize,
                         Pattern = ChartBorderStyleMap[ChartBorderStyle],
                     };
@@ -82,7 +82,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.Title(Title);
                     myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                    myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                    myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                     myPlot.Axes.Title.Label.Bold = TitleFontBold;
                     myPlot.Axes.Title.Label.FontName = FontName;
                 }
@@ -164,7 +164,7 @@ namespace AsBuiltReportChart
                         for (var i = 0; i < radar.PolarAxis.Spokes.Count; i++)
                         {
                             radar.PolarAxis.Spokes[i].LabelStyle.FontSize = LabelFontSize;
-                            radar.PolarAxis.Spokes[i].LabelStyle.ForeColor = GetDrawingColor(LabelFontColor);
+                            radar.PolarAxis.Spokes[i].LabelStyle.ForeColor = GetLabelFontColor();
                             radar.PolarAxis.Spokes[i].LabelStyle.Bold = LabelBold;
                             radar.PolarAxis.Spokes[i].LabelStyle.FontName = FontName;
                             radar.PolarAxis.Spokes[i].LabelPaddingFraction = LabelDistance;
@@ -185,10 +185,10 @@ namespace AsBuiltReportChart
                     // Legend Font Properties
                     myPlot.Legend.FontName = FontName;
                     myPlot.Legend.FontSize = LegendFontSize;
-                    myPlot.Legend.FontColor = GetDrawingColor(LegendFontColor);
+                    myPlot.Legend.FontColor = GetLegendFontColor();
 
                     // Legend box Style Properties
-                    myPlot.Legend.OutlineColor = GetDrawingColor(LegendBorderColor);
+                    myPlot.Legend.OutlineColor = GetLegendBorderColor();
                     myPlot.Legend.OutlineWidth = LegendBorderSize;
 
                     myPlot.Legend.OutlinePattern = LegendBorderStyleMap[LegendBorderStyle];
@@ -202,7 +202,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.FigureBorder = new LineStyle()
                     {
-                        Color = GetDrawingColor(ChartBorderColor),
+                        Color = GetChartBorderColor(),
                         Width = ChartBorderSize,
                         Pattern = ChartBorderStyleMap[ChartBorderStyle],
                     };
@@ -213,7 +213,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.Title(Title);
                     myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                    myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                    myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                     myPlot.Axes.Title.Label.Bold = TitleFontBold;
                     myPlot.Axes.Title.Label.FontName = FontName;
                 }
