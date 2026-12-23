@@ -2,135 +2,85 @@
 
 ## Architecture Overview
 
-This project is a **hybrid C# + PowerShell module**. The C# layer compiles into platform-specific DLLs; the PowerShell layer loads the right DLL at import time and exposes cmdlets.
+This is a hybrid C# and PowerShell chart module. C# implements chart rendering and PowerShell cmdlet classes; the module manifest exports the cmdlets and `AsBuiltReport.Chart.psm1` selects and imports a precompiled assembly for the current PowerShell edition, operating system, and architecture.
 
-```
-Sources/                   ← C# library (ScottPlot + SkiaSharp, net8.0 / netstandard2.0)
-  Chart.cs                 ← Static base class; all chart settings live here as static props
-  PieChart.cs / DonutChart.cs / BarChart.cs / StackedBarChart.cs / SignalChart.cs / RadarChart.cs
-                           ← Chart implementations
-  PowerShell/              ← One PSCmdlet class per chart type (New-*Chart cmdlets)
-  Enums/Enums.cs           ← All shared enums (BasicColors, Formats, ColorPalettes, etc.)
+- `Sources/` is the .NET library. `Chart.cs` owns shared static chart settings and reset behavior; chart classes implement rendering; `Sources/PowerShell/` contains one `PSCmdlet` class per exported chart; and `Sources/Enums/` contains shared enum types.
+- `Sources/AsBuiltReportChart.csproj` targets `net10.0` for PowerShell 7/Core and `net48` for Windows PowerShell 5.1. ScottPlot, SkiaSharp, and platform-native assets are packaged per target.
+- `AsBuiltReport.Chart/` is the PowerShell module. Its manifest exports `New-PieChart`, `New-DonutChart`, `New-BarChart`, `New-StackedBarChart`, `New-SingleStackedBarChart`, `New-SignalChart`, `New-RadarChart`, and `New-HeatMapChart`.
+- `AsBuiltReport.Chart/Src/Assemblies/` contains the published runtime-specific DLLs loaded by the module: Core assemblies for PowerShell 7 on Linux, Windows, and macOS (x64/arm64), and a Desktop Windows x64 assembly for Windows PowerShell 5.1.
+- `Tests/AsBuiltReport.Chart.Functions.Tests.ps1` contains Pester tests for module exports, parameter validation, generated files, chart options, state isolation, and platform-independent behavior.
 
-AsBuiltReport.Chart/       ← PowerShell module
-  AsBuiltReport.Chart.psm1 ← Loads the correct DLL based on PSEdition + OS + architecture
-  AsBuiltReport.Chart.psd1 ← Module manifest; exports: New-PieChart, New-DonutChart,
-                             New-BarChart, New-StackedBarChart, New-SingleStackedBarChart,
-                             New-SignalChart, New-RadarChart
-  Src/Assemblies/          ← Pre-compiled DLLs, organized by platform:
-    Core/linux-x64/
-    Core/windows-x64/
-    Core/mac-osx/osx-arm64/ and osx-x64/
-    Desktop/windows-x64/   ← Windows PowerShell 5.1 (PSEdition Desktop)
+## Build, Test, and Lint Commands
 
-Tests/
-  AsBuiltReport.Chart.Functions.Tests.ps1   ← Pester v5 tests
-  Invoke-Tests.ps1                          ← Test runner script
-```
-
-## Build & Test Commands
-
-### Build the C# library (must rebuild after any Sources/ change)
+Restore and build the C# project for the current target framework:
 
 ```bash
-# Linux
-dotnet publish ./Sources -c Release -r linux-x64
-cp Sources/bin/Release/netstandard2.0/linux-x64/publish/* AsBuiltReport.Chart/Src/Assemblies/Core/linux-x64/
-
-# Windows (PowerShell 7)
-dotnet publish ./Sources -c Release -r win-x64
-Copy-Item ./Sources/bin/Release/netstandard2.0/win-x64/publish/* ./AsBuiltReport.Chart/Src/Assemblies/Core/windows-x64 -Recurse
-
-# Windows PowerShell 5.1 (Desktop)
-Copy-Item ./Sources/bin/Release/netstandard2.0/win-x64/publish/* ./AsBuiltReport.Chart/Src/Assemblies/Desktop/windows-x64 -Recurse
-
-# macOS (Apple Silicon)
-dotnet publish ./Sources -c Release -r osx-arm64
-Copy-Item ./Sources/bin/Release/netstandard2.0/osx-arm64/publish/* ./AsBuiltReport.Chart/Src/Assemblies/Core/mac-osx/osx-arm64 -Recurse
+dotnet restore ./Sources/AsBuiltReportChart.csproj -p:TargetFramework=net10.0
+dotnet build ./Sources/AsBuiltReportChart.csproj -c Release -p:TargetFramework=net10.0
 ```
 
-### Run all Pester tests
+Run the C# test command used by CI:
+
+```bash
+dotnet test --no-build --verbosity normal ./Sources/AsBuiltReportChart.csproj
+```
+
+After changing anything under `Sources/`, publish the assembly for the platform being tested and copy the publish output into the matching module assembly directory. CI uses:
+
+```powershell
+dotnet publish ./Sources/AsBuiltReportChart.csproj -c Release -r linux-x64 -p:TargetFramework=net10.0
+Copy-Item ./Sources/bin/Release/net10.0/linux-x64/publish/* ./AsBuiltReport.Chart/Src/Assemblies/Core/linux-x64 -Recurse
+```
+
+Use `osx-arm64`, `osx-x64`, or `win-x64` in place of `linux-x64` for PowerShell 7. For Windows PowerShell 5.1, publish with `-p:TargetFramework=net48` and copy to `AsBuiltReport.Chart/Src/Assemblies/Desktop/windows-x64`.
+
+Run all PowerShell tests (the runner installs/imports Pester 6.2 or newer when needed):
 
 ```powershell
 .\Tests\Invoke-Tests.ps1
 ```
 
-### Run a single test (by name filter)
+Run one chart's tests by filtering the Pester full name:
 
 ```powershell
-$cfg = New-PesterConfiguration
-$cfg.Run.Path = '.\Tests'
-$cfg.Filter.FullName = '*New-PieChart*'
-Invoke-Pester -Configuration $cfg
+$config = New-PesterConfiguration
+$config.Run.Path = '.\Tests\AsBuiltReport.Chart.Functions.Tests.ps1'
+$config.Filter.FullName = '*New-PieChart*'
+$config.Output.Verbosity = 'Detailed'
+Invoke-Pester -Configuration $config
 ```
 
-### Lint (PSScriptAnalyzer)
-
-```powershell
-Invoke-ScriptAnalyzer -Path . -Recurse -Settings .\.github\workflows\PSScriptAnalyzerSettings.psd1
-```
-
-Excluded rules: `PSUseToExportFieldsInManifest`, `PSReviewUnusedParameter`, `PSUseDeclaredVarsMoreThanAssignments`, `PSAvoidGlobalVars`.
-
-### Build (Pester Tests) in CI/CD
+For CI-style output or coverage:
 
 ```powershell
 .\Tests\Invoke-Tests.ps1 -CodeCoverage -OutputFormat NUnitXml
 ```
 
-Supports optional flags:
-- `-CodeCoverage` – Enable code coverage analysis
-- `-OutputFormat <Console|NUnitXml|JUnitXml>` – Output format for test results (default: Console)
+Run PowerShell linting with the repository settings:
+
+```powershell
+Invoke-ScriptAnalyzer -Path . -Recurse -Settings .\.github\workflows\PSScriptAnalyzerSettings.psd1
+```
+
+The settings exclude `PSUseToExportFieldsInManifest`, `PSReviewUnusedParameter`, `PSUseDeclaredVarsMoreThanAssignments`, and `PSAvoidGlobalVars`.
 
 ## Key Conventions
 
-### Cross-platform DLL loading
+### Cross-platform assembly loading
 
-The `.psm1` module import process detects the current PowerShell edition, OS, and architecture, then loads the appropriate pre-compiled DLL:
-- **PowerShell 7+** on Windows/Linux/macOS → Loads from `Core/` folder
-- **PowerShell 5.1 (Desktop)** on Windows → Loads from `Desktop/windows-x64/` folder (Windows-only)
+The module loader constructs paths with `[System.IO.Path]::DirectorySeparatorChar` and chooses an assembly from `Core/` or `Desktop/` based on `$PSVersionTable.PSEdition`, OS, and architecture. Preserve this detection and its explicit errors when adding supported platforms or changing module paths; do not hardcode `/` or `\`.
 
-If the correct DLL cannot be found for the runtime, the module import fails with a clear error message.
+### Static chart state
 
-### Adding a new chart type
+Chart configuration is stored in static properties. Every `ProcessRecord()` implementation must call `Chart.Reset()` before assigning parameters so options such as legends, borders, and watermarks cannot leak between cmdlet invocations. The test suite has explicit state-isolation coverage.
 
-Every new chart type requires changes in both layers:
+### Cmdlet behavior and validation
 
-1. **C# side** (`Sources/`): Add `<NewType>.cs` (chart logic) and `PowerShell/<NewType>Pwsh.cs` (the PSCmdlet class).
-2. **PowerShell side**: Add the exported function name to `FunctionsToExport` in `AsBuiltReport.Chart.psd1`.
-3. **Tests**: Add a `Context '<New-XChart>'` block in `Tests/AsBuiltReport.Chart.Functions.Tests.ps1`.
+- New chart types require a rendering class in `Sources/`, a corresponding `Sources/PowerShell/<ChartType>Pwsh.cs` cmdlet, a `FunctionsToExport` entry in the module manifest, and a focused Pester context.
+- `New-*Chart` cmdlets return the saved `System.IO.FileSystemInfo`, not a string path. Use `$TestDrive` for `-OutputFolderPath` in tests.
+- The `ValidatePath` attribute rejects nonexistent output directories.
+- `StackedBarChart -Values` is a jagged array with one inner `double[]` per label. For one bar, use the unary comma operator: `@(,[double[]]@(1, 2))`.
 
-### Chart static-state pattern
+### Contribution workflow
 
-`Chart` properties are **static**. Every `ProcessRecord()` override **must** call `Chart.Reset()` first to clear state from the previous invocation before setting new property values.
-
-### Cross-platform path construction
-
-Use `[System.IO.Path]::DirectorySeparatorChar` (not hardcoded `/` or `\`) when building paths in `.psm1` or C# code. The `.psm1` uses the format string pattern:
-
-```powershell
-"$PSScriptRoot{0}Src{0}Assemblies{0}..." -f [System.IO.Path]::DirectorySeparatorChar
-```
-
-### StackedBarChart Values layout
-
-`-Values` accepts a **jagged array**: one inner `double[]` per bar/label. Wrapping a single array requires the unary comma operator to prevent flattening:
-
-```powershell
-New-StackedBarChart -Values @(,[double[]]@(1, 2)) -Labels @('A') -LegendCategories @('X','Y') ...
-```
-
-### OutputFolderPath validation
-
-The `ValidatePath` custom attribute (defined in `PieChartPwsh.cs`) validates that the directory exists. Pass `-OutputFolderPath $TestDrive` in tests to use Pester's temp path.
-
-### Chart cmdlet return value
-
-All `New-*Chart` cmdlets return a `System.IO.FileSystemInfo` object (the saved file), not a string path. Tests assert `Should -BeOfType 'System.IO.FileSystemInfo'`.
-
-### Branching
-
-- Target PRs against the **`dev`** branch.
-- Follow [Keep a Changelog](https://keepachangelog.com/) when updating `CHANGELOG.md`.
-- Follow the [PowerShell Best Practices and Style Guide](https://github.com/PoshCode/PowerShellPracticeAndStyle).
-- Use PascalCasing for all public member, type, and namespace names.
+Keep pull requests focused, target the `dev` branch, and update both `README.md` and `CHANGELOG.md` for user-visible features or fixes. Follow Keep a Changelog and the repository's PowerShell style guidance. Public C#, types, namespaces, and PowerShell-facing names use PascalCase.
