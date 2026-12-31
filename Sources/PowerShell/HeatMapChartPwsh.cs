@@ -50,7 +50,7 @@ namespace AsBuiltReportChart.PowerShell
         public SwitchParameter EnableChartBorder { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Font name to use for all text in the chart.")]
-        public string FontName { get; set; } = "Arial";
+        public string FontName { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Font size for axis labels in points.")]
         public int LabelFontSize { get; set; } = 14;
@@ -132,7 +132,8 @@ namespace AsBuiltReportChart.PowerShell
             Chart.TitleFontBold = TitleFontBold;
             Chart.TitleFontSize = TitleFontSize;
             Chart.TitleFontColor = TitleFontColor;
-            Chart.FontName = FontName;
+            if (FontName != null)
+                Chart.FontName = FontName;
             Chart.LabelFontSize = LabelFontSize;
             Chart.LabelFontColor = LabelFontColor;
             Chart.LabelBold = LabelBold;

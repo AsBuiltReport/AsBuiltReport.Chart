@@ -44,7 +44,7 @@ namespace AsBuiltReportChart
                         Value = values[i],
                         LabelText = HideValues ? null : values[i].ToString(),
                         LabelFontSize = LabelFontSize,
-                        LabelFontColor = GetDrawingColor(LabelFontColor),
+                        LabelFontColor = GetValueLabelColor(colorPalette.GetColor(i)),
                         LabelBold = LabelBold,
                         LabelFontName = FontName,
                         LegendText = EnableLegend ? labels[i] : null,
@@ -64,10 +64,10 @@ namespace AsBuiltReportChart
                     // Legend Font Properties
                     myPlot.Legend.FontName = FontName;
                     myPlot.Legend.FontSize = LegendFontSize;
-                    myPlot.Legend.FontColor = GetDrawingColor(LegendFontColor);
+                    myPlot.Legend.FontColor = GetLegendFontColor();
 
                     // Legend box Style Properties
-                    myPlot.Legend.OutlineColor = GetDrawingColor(LegendBorderColor);
+                    myPlot.Legend.OutlineColor = GetLegendBorderColor();
                     myPlot.Legend.OutlineWidth = LegendBorderSize;
 
                     myPlot.Legend.OutlinePattern = LegendBorderStyleMap[LegendBorderStyle];
@@ -81,7 +81,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.FigureBorder = new LineStyle()
                     {
-                        Color = GetDrawingColor(ChartBorderColor),
+                        Color = GetChartBorderColor(),
                         Width = ChartBorderSize,
                         Pattern = ChartBorderStyleMap[ChartBorderStyle],
                     };
@@ -92,7 +92,7 @@ namespace AsBuiltReportChart
                 {
                     myPlot.Title(Title);
                     myPlot.Axes.Title.Label.FontSize = TitleFontSize;
-                    myPlot.Axes.Title.Label.ForeColor = GetDrawingColor(TitleFontColor);
+                    myPlot.Axes.Title.Label.ForeColor = GetTitleFontColor();
                     myPlot.Axes.Title.Label.Bold = TitleFontBold;
                     myPlot.Axes.Title.Label.FontName = FontName;
                 }

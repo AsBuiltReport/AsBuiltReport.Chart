@@ -18,14 +18,14 @@ namespace AsBuiltReportChart
         public static string? Title { get; set; }
         public static bool TitleFontBold { get; set; }
         public static int TitleFontSize { get; set; } = 14;
-        public static BasicColors TitleFontColor { get; set; } = BasicColors.Black;
+        public static BasicColors? TitleFontColor { get; set; }
 
         // Global Font settings  (All Charts)
         public static string FontName { get; set; } = "Arial";
 
         // Label Font settings  (All Charts)
         public static int LabelFontSize { get; set; } = 14;
-        public static BasicColors LabelFontColor { get; set; } = BasicColors.Black;
+        public static BasicColors? LabelFontColor { get; set; }
         public static bool LabelBold { get; set; }
 
         // Set font for the X and Y axis labels (Bar Chart)
@@ -115,13 +115,13 @@ namespace AsBuiltReportChart
 
         // Legend Font settings (Pie Chart)
         public static int LegendFontSize { get; set; } = 12;
-        public static BasicColors LegendFontColor { get; set; } = BasicColors.Black;
+        public static BasicColors? LegendFontColor { get; set; }
         public static bool LegendBold { get; set; }
 
         // Legend border settings (Pie Chart)
         public static BorderStyles LegendBorderStyle { get; set; } = BorderStyles.Solid;
         public static int LegendBorderSize { get; set; } = 1;
-        public static BasicColors LegendBorderColor { get; set; } = BasicColors.Black; // Todo change this to rgb color
+        public static BasicColors? LegendBorderColor { get; set; } // Todo change this to rgb color
         public static Orientations LegendOrientation { get; set; } = Orientations.Vertical;
 
         public static Alignments LegendAlignment { get; set; } = Alignments.LowerRight;
@@ -133,11 +133,15 @@ namespace AsBuiltReportChart
         public static bool EnableChartBorder { get; set; }
         public static BorderStyles ChartBorderStyle { get; set; }
         public static int ChartBorderSize { get; set; } = 1;
-        public static BasicColors ChartBorderColor { get; set; } = BasicColors.Black;  // Todo change this to rgb color
+        public static BasicColors? ChartBorderColor { get; set; }  // Todo change this to rgb color
 
         // Color Palette settings (All Charts)
         internal static readonly IReadOnlyDictionary<ColorPalettes, IPalette> ColorPaletteMap = new Dictionary<ColorPalettes, IPalette>()
     {
+            { ColorPalettes.AsBuiltReport, new ScottPlot.Palettes.Custom(ChartStyle.DefaultCategory) },
+            { ColorPalettes.AsBuiltReportStatus, new ScottPlot.Palettes.Custom(ChartStyle.DefaultStatus) },
+            { ColorPalettes.AsBuiltReportCapacity, new ScottPlot.Palettes.Custom(ChartStyle.DefaultCapacity) },
+            { ColorPalettes.AsBuiltReportSequential, new ScottPlot.Palettes.Custom(ChartStyle.DefaultSequential) },
             { ColorPalettes.Amber, new ScottPlot.Palettes.Amber() },
             { ColorPalettes.Category10, new ScottPlot.Palettes.Category10() },
             { ColorPalettes.Category20, new ScottPlot.Palettes.Category20() },
@@ -172,9 +176,19 @@ namespace AsBuiltReportChart
             {
                 if (value != null)
                 {
-                    colorPalette = ColorPaletteMap[value.Value];
+                    SetColorPalette(value.Value, false);
                 }
             }
+        }
+
+        internal static void SetColorPalette(ColorPalettes palette, bool linePalette)
+        {
+            string[] customPalette = palette == ColorPalettes.AsBuiltReport && linePalette
+                ? ChartStyle.Line
+                : ChartStyle.GetPalette(palette);
+            colorPalette = customPalette == null
+                ? ColorPaletteMap[palette]
+                : new ScottPlot.Palettes.Custom(customPalette);
         }
 
         // Custom color palette (All Charts)
@@ -434,16 +448,57 @@ namespace AsBuiltReportChart
             return ColorMap[color];
         }
 
+        internal static Color GetStyledColor(string hexColor)
+        {
+            return Color.FromHex(new[] { hexColor })[0];
+        }
+
+        internal static Color GetTitleFontColor()
+        {
+            return TitleFontColor.HasValue ? ColorMap[TitleFontColor.Value] : GetStyledColor(ChartStyle.TitleColor);
+        }
+
+        internal static Color GetLabelFontColor()
+        {
+            return LabelFontColor.HasValue ? ColorMap[LabelFontColor.Value] : GetStyledColor(ChartStyle.TextColor);
+        }
+
+        internal static Color GetLegendFontColor()
+        {
+            return LegendFontColor.HasValue ? ColorMap[LegendFontColor.Value] : GetStyledColor(ChartStyle.TextColor);
+        }
+
+        internal static Color GetAxisColor()
+        {
+            return GetStyledColor(ChartStyle.AxisColor);
+        }
+
+        internal static Color GetLegendBorderColor()
+        {
+            return LegendBorderColor.HasValue ? ColorMap[LegendBorderColor.Value] : GetStyledColor(ChartStyle.AxisColor);
+        }
+
+        internal static Color GetChartBorderColor()
+        {
+            return ChartBorderColor.HasValue ? ColorMap[ChartBorderColor.Value] : GetStyledColor(ChartStyle.AxisColor);
+        }
+
+        internal static Color GetValueLabelColor(Color background)
+        {
+            double luminance = (0.2126 * background.R + 0.7152 * background.G + 0.0722 * background.B) / 255.0;
+            return luminance > 0.58 ? Colors.Black : Colors.White;
+        }
+
         internal static void Reset()
         {
             Format = Formats.png;
             Title = null;
             TitleFontBold = false;
             TitleFontSize = 14;
-            TitleFontColor = BasicColors.Black;
-            FontName = "Arial";
+            TitleFontColor = null;
+            FontName = ChartStyle.FontName;
             LabelFontSize = 14;
-            LabelFontColor = BasicColors.Black;
+            LabelFontColor = null;
             LabelBold = false;
             LabelYAxis = "Count";
             LabelXAxis = "Values";
@@ -452,18 +507,18 @@ namespace AsBuiltReportChart
             _areaExplodeFraction = 0;
             EnableLegend = false;
             LegendFontSize = 12;
-            LegendFontColor = BasicColors.Black;
+            LegendFontColor = null;
             LegendBold = false;
             LegendBorderStyle = BorderStyles.Solid;
             LegendBorderSize = 1;
-            LegendBorderColor = BasicColors.Black;
+            LegendBorderColor = null;
             LegendOrientation = Orientations.Vertical;
             LegendAlignment = Alignments.LowerRight;
             EnableChartBorder = false;
             ChartBorderStyle = BorderStyles.Solid;
             ChartBorderSize = 1;
-            ChartBorderColor = BasicColors.Black;
-            colorPalette = ColorPaletteMap[ColorPalettes.Category10];
+            ChartBorderColor = null;
+            colorPalette = new ScottPlot.Palettes.Custom(ChartStyle.Category);
             InvertCustomColorPalette = false;
             _customColorPalette = null;
             EnableCustomColorPalette = false;

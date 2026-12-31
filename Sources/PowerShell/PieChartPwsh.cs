@@ -72,8 +72,8 @@ namespace AsBuiltReportChart.PowerShell
         [Parameter(Mandatory = false, HelpMessage = "Border color for the legend. Defaults to Black.")]
         public BasicColors LegendBorderColor { get; set; } = BasicColors.Black;
 
-        [Parameter(Mandatory = false, HelpMessage = "Color palette for the chart. Defaults to Category10.")]
-        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.Category10;
+        [Parameter(Mandatory = false, HelpMessage = "Color palette for the chart. Defaults to AsBuiltReport.")]
+        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.AsBuiltReport;
 
         [Parameter(Mandatory = false, HelpMessage = "Switch to enable custom color palette.")]
         public SwitchParameter EnableCustomColorPalette { get; set; }
@@ -85,7 +85,7 @@ namespace AsBuiltReportChart.PowerShell
         public string[] CustomColorPalette { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Font name to use for all text. Defaults to Arial.")]
-        public string FontName { get; set; } = "Arial";
+        public string FontName { get; set; }
 
         // Label Font settings
         [Parameter(Mandatory = false, HelpMessage = "Font size for chart labels. Defaults to 14.")]
@@ -227,7 +227,8 @@ namespace AsBuiltReportChart.PowerShell
                 Chart.LabelDistance = LabelDistance;
 
                 // Font Settings
-                Chart.FontName = FontName;
+                if (FontName != null)
+                    Chart.FontName = FontName;
                 Chart.LabelFontSize = LabelFontSize;
                 Chart.LabelFontColor = LabelFontColor;
                 Chart.LabelBold = LabelBold;

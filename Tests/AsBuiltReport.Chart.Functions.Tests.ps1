@@ -32,6 +32,36 @@ Describe 'AsBuiltReport.Chart Exported Functions' {
     It 'Should export New-HeatMapChart' {
         Get-Command -Module AsBuiltReport.Chart -Name New-HeatMapChart | Should -Not -BeNullOrEmpty
     }
+    It 'Should export chart style commands' {
+        Get-Command -Module AsBuiltReport.Chart -Name Set-ChartStyle, Get-ChartStyle, Reset-ChartStyle | Should -HaveCount 3
+    }
+
+    Context 'Chart style' {
+        BeforeEach {
+            Reset-ChartStyle
+        }
+
+        It 'Should expose the AsBuiltReport default palettes' {
+            $style = Get-ChartStyle
+            $style.Category | Should -Be @('#012456', '#FFD02B', '#1F5FD0', '#1B9388', '#DA6C1E', '#9DB7E8', '#7F366A', '#4D5A12')
+            $style.Status | Should -Be @('#3FA66B', '#FFD02B', '#B3261E', '#1F5FD0', '#A9B6CC')
+            $style.Capacity | Should -Be @('#1F5FD0', '#C5D2E6')
+            $style.Sequential | Should -Be @('#E9EFF8', '#C5D2E6', '#9DB7E8', '#5F8AE0', '#1F5FD0', '#123F93', '#012456')
+        }
+
+        It 'Should apply partial custom style changes' {
+            Set-ChartStyle -Category @('#5B2A86', '#F2A65A') -Capacity @{ Used = '#5B2A86'; Free = '#E3DCEC' } -TitleColor '#123456' -FontName 'Calibri'
+            $style = Get-ChartStyle
+            $style.Category | Should -Be @('#5B2A86', '#F2A65A')
+            $style.TitleColor | Should -Be '#123456'
+            $style.FontName | Should -Be 'Calibri'
+            $style.Status | Should -Be @('#3FA66B', '#FFD02B', '#B3261E', '#1F5FD0', '#A9B6CC')
+        }
+
+        It 'Should reject invalid style colors' {
+            { Set-ChartStyle -Category @('not-a-color') } | Should -Throw
+        }
+    }
 
     Context 'New-PieChart' {
         It 'Should run without error with sample input' {

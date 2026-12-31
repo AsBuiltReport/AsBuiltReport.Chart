@@ -149,6 +149,22 @@ All examples in the latest release of AsBuiltReport.Chart can be found in the ta
 | [Example15](./Examples/Example15.ps1) | Radar Chart with Legend, Custom Colors and Border    |
 | [Example16](./Examples/Example16.ps1) | Heat Map Chart for cluster utilization               |
 
+## Chart Style
+
+Charts use the AsBuiltReport color style by default. The style can be customized once and reused by subsequent chart commands:
+
+```powershell
+Set-ChartStyle `
+    -Category @('#5B2A86', '#F2A65A', '#00857C') `
+    -Capacity @{ Used = '#5B2A86'; Free = '#E3DCEC' } `
+    -TitleColor '#012456' `
+    -TextColor '#012456' `
+    -AxisColor '#012456' `
+    -FontName 'Arial'
+```
+
+Use `Get-ChartStyle` to inspect the active style and `Reset-ChartStyle` to restore the defaults. The built-in palettes are `AsBuiltReport`, `AsBuiltReportStatus`, `AsBuiltReportCapacity`, and `AsBuiltReportSequential`; pass them to `-ColorPalette` where applicable. Heat maps use the sequential style automatically, and signal charts use the line order that keeps pale colors at the end.
+
 ## Watermark Support
 
 All chart types support an optional watermark that overlays semi-transparent text in the center of the chart. The watermark is **disabled by default** and is activated only when the `-EnableWatermark` switch is supplied.

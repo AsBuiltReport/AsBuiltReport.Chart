@@ -28,7 +28,7 @@ namespace AsBuiltReportChart.PowerShell
         public int TitleFontSize { get; set; } = 14;
 
         [Parameter(Mandatory = false, HelpMessage = "Font color for the title.")]
-        public BasicColors TitleFontColor { get; set; } = BasicColors.Black;
+        public BasicColors? TitleFontColor { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Enable the legend on the chart.")]
         public SwitchParameter EnableLegend { get; set; }
@@ -46,7 +46,7 @@ namespace AsBuiltReportChart.PowerShell
         public SwitchParameter LegendBold { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Font color for the legend text.")]
-        public BasicColors LegendFontColor { get; set; } = BasicColors.Black;
+        public BasicColors? LegendFontColor { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Border style for the legend box.")]
         public Enums.BorderStyles LegendBorderStyle { get; set; }
@@ -55,13 +55,13 @@ namespace AsBuiltReportChart.PowerShell
         public int LegendBorderSize { get; set; } = 1;
 
         [Parameter(Mandatory = false, HelpMessage = "Border color for the legend box.")]
-        public BasicColors LegendBorderColor { get; set; } = BasicColors.Black;
+        public BasicColors? LegendBorderColor { get; set; }
 
         [Parameter(Mandatory = true, HelpMessage = "Output format for the chart (PNG, JPEG, etc.).")]
         public Formats Format { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Border color for the chart area.")]
-        public BasicColors ChartBorderColor { get; set; } = BasicColors.Black;
+        public BasicColors? ChartBorderColor { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Border size for the chart area in pixels.")]
         public int ChartBorderSize { get; set; } = 1;
@@ -73,7 +73,7 @@ namespace AsBuiltReportChart.PowerShell
         public SwitchParameter EnableChartBorder { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Color palette preset to use for the chart.")]
-        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.Category10;
+        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.AsBuiltReport;
 
         [Parameter(Mandatory = false, HelpMessage = "Enable custom color palette for the chart.")]
         public SwitchParameter EnableCustomColorPalette { get; set; }
@@ -85,14 +85,14 @@ namespace AsBuiltReportChart.PowerShell
         public string[] CustomColorPalette { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Font name to use for all text in the chart.")]
-        public string FontName { get; set; } = "Arial";
+        public string FontName { get; set; }
 
         // Label Font settings
         [Parameter(Mandatory = false, HelpMessage = "Font size for axis labels in points.")]
         public int LabelFontSize { get; set; } = 14;
 
         [Parameter(Mandatory = false, HelpMessage = "Font color for axis labels.")]
-        public BasicColors LabelFontColor { get; set; } = BasicColors.Black;
+        public BasicColors? LabelFontColor { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Make axis label fonts bold.")]
         public SwitchParameter LabelBold { get; set; }
@@ -225,7 +225,8 @@ namespace AsBuiltReportChart.PowerShell
                 }
 
                 // Font Settings
-                Chart.FontName = FontName;
+                if (FontName != null)
+                    Chart.FontName = FontName;
                 Chart.LabelFontSize = LabelFontSize;
                 Chart.LabelFontColor = LabelFontColor;
                 Chart.LabelBold = LabelBold;

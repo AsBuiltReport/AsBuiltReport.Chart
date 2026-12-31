@@ -77,7 +77,7 @@ namespace AsBuiltReportChart.PowerShell
         public SwitchParameter EnableChartBorder { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Set the color palette for the chart.")]
-        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.Category10;
+        public Enums.ColorPalettes ColorPalette { get; set; } = Enums.ColorPalettes.AsBuiltReport;
 
         [Parameter(Mandatory = false, HelpMessage = "Enable custom color palette for the chart.")]
         public SwitchParameter EnableCustomColorPalette { get; set; }
@@ -89,7 +89,7 @@ namespace AsBuiltReportChart.PowerShell
         public string[] CustomColorPalette { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = "Set the font name for the chart.")]
-        public string FontName { get; set; } = "Arial";
+        public string FontName { get; set; }
 
         // Label Font settings
         [Parameter(Mandatory = false, HelpMessage = "Set the font size for the chart labels.")]
@@ -228,7 +228,8 @@ namespace AsBuiltReportChart.PowerShell
                 }
 
                 // Font Settings
-                Chart.FontName = FontName;
+                if (FontName != null)
+                    Chart.FontName = FontName;
                 Chart.LabelFontSize = LabelFontSize;
                 Chart.LabelFontColor = LabelFontColor;
                 Chart.LabelBold = LabelBold;
